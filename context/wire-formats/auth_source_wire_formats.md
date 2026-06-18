@@ -242,6 +242,22 @@ The response is a tiny string body. Observed values:
 | `?` | opaque — observed when the JS branches the form away (VIDB/SSO_SAML/VIDM redirect paths driven via form-POST instead of the proper redirect) and for AD NETBIOS form on devel |
 | (HTML page) | not yet observed for `/ui/login.action` itself, but `/ui/index.action` returns HTML on success |
 
+**Factory client-side retry strategy.** All four login paths in this codebase
+(`vcfops_managementpacks/installer.py`, `vcfops_extractor/extractor.py`,
+`vcfops_dashboards/ui_client.py`, `vcfops_packaging/templates/install.py`)
+implement this two-attempt sequence:
+
+1. POST with `forceLogin=false`. If the response body is `"ok"`, the session
+   is established.
+2. If the response body is exactly `"forceLogin"`, the server has a conflicting
+   active session. Retry the same POST with `forceLogin=true` to displace it,
+   then check again for `"ok"`.
+3. Any other response on either attempt is a hard authentication failure — raise
+   immediately with the body in the error message.
+
+This bounds the loop at two attempts and avoids displacing an active admin
+session unless the server explicitly asks for it.
+
 **JS dispatch logic** (excerpted from the live page):
 
 ```js

@@ -1,15 +1,22 @@
 """sdk_project.py — Loader and dataclass for Tier 2 SDK adapter.yaml files.
 
 Schema (all fields):
-    name:          str   — display name (e.g. "VCF Content Factory Hello World SDK")
-    version:       str   — semver string (e.g. "1.0.0")
-    build_number:  int   — monotonic build counter (e.g. 1)
-    adapter_kind:  str   — adapter kind key; must match describe.xml + adapter.properties
-    tier:          int   — must be 2 for SDK adapters
-    description:   str   — optional human-readable description
-    dependencies:  list  — optional list of vendor JAR names from project lib/
-    entry_class:   str   — optional fully-qualified entry class override;
-                           default: derived as com.vcfcf.adapters.<adapter_kind>.<CamelCase>Adapter
+    name:                   str   — display name (e.g. "VCF Content Factory Hello World SDK")
+    version:                str   — semver string (e.g. "1.0.0")
+    build_number:           int   — monotonic build counter (e.g. 1)
+    adapter_kind:           str   — adapter kind key; must match describe.xml + adapter.properties
+    tier:                   int   — must be 2 for SDK adapters
+    description:            str   — optional human-readable description
+    dependencies:           list  — optional list of vendor JAR names from project lib/
+    entry_class:            str   — optional fully-qualified entry class override;
+                                   default: derived as com.vcfcf.adapters.<adapter_kind>.<CamelCase>Adapter
+    resource_kind_id_prefix: str  — optional 6-digit numeric prefix used in dashboard
+                                   widget resourceKindId fields (e.g. "002025").  Required
+                                   for bundled dashboards whose adapter kind is brand-new
+                                   and not yet in render.py's _ADAPTER_KIND_PREFIX table.
+                                   Once the adapter has been installed and the real prefix
+                                   harvested from an exported reference dashboard, add it
+                                   to _ADAPTER_KIND_PREFIX and remove this field.
 """
 from __future__ import annotations
 
@@ -41,6 +48,7 @@ class SdkProjectDef:
     dependencies: List[str]
     entry_class: str
     source_path: Path
+    resource_kind_id_prefix: Optional[str] = None
 
     @property
     def pak_filename(self) -> str:
@@ -170,6 +178,19 @@ def load_sdk_project(path: Path) -> SdkProjectDef:
             f"{where}: 'entry_class' must be a string; got {type(entry_class).__name__}"
         )
 
+    resource_kind_id_prefix = raw.get("resource_kind_id_prefix", None)
+    if resource_kind_id_prefix is not None:
+        if not isinstance(resource_kind_id_prefix, str):
+            raise SdkProjectError(
+                f"{where}: 'resource_kind_id_prefix' must be a string; "
+                f"got {type(resource_kind_id_prefix).__name__}"
+            )
+        if not re.fullmatch(r"\d{6}", resource_kind_id_prefix):
+            raise SdkProjectError(
+                f"{where}: 'resource_kind_id_prefix' must be exactly 6 decimal digits "
+                f"(e.g. '002025'); got {resource_kind_id_prefix!r}"
+            )
+
     return SdkProjectDef(
         name=name,
         version=version,
@@ -180,4 +201,5 @@ def load_sdk_project(path: Path) -> SdkProjectDef:
         dependencies=dependencies,
         entry_class=entry_class,
         source_path=path,
+        resource_kind_id_prefix=resource_kind_id_prefix,
     )

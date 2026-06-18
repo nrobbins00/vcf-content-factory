@@ -38,11 +38,21 @@ from .loader import (
 # given adapter. Extend as new adapter kinds get pinned; there is no
 # API to derive these at runtime (checked /api/adapterkinds and
 # /api/adapterkinds/*/resourcekinds; no numeric id is exposed).
+#
+# Built-in adapter kinds only — prefixes are assigned at VCF Ops install time
+# in a fixed order for bundled adapters (VMWARE, NSXTAdapter, etc.) and are
+# therefore stable across instances. Optional third-party paks (including all
+# factory SDK adapters) receive sequential IDs that vary by instance; their
+# prefixes must NOT be added here. Use `resource_kind_id_prefix` in adapter.yaml
+# for factory SDK pak builds instead.
 _ADAPTER_KIND_PREFIX = {
     "VMWARE": "002006",
     "Container": "002009",
     "CASAdapter": "002010",
     "NSXTAdapter": "002011",
+    # WARNING: KubernetesAdapter is an optional pak — this prefix may vary by
+    # instance. Provenance undocumented (no reference bundle or harvest citation).
+    # Verify before use or remove if incorrect.
     "KubernetesAdapter": "002017",
     "VMWARE_INFRA_HEALTH": "002019",
     "VrAdapter": "002009",
@@ -644,7 +654,8 @@ def _resource_list_widget(w: Widget, kind_index: dict[tuple[str, str], int]) -> 
 
 
 def _view_widget(w: Widget, view: ViewDef, kind_index: dict[tuple[str, str], int],
-                  resource_index: dict[tuple[str, str], int]) -> dict:
+                  resource_index: dict[tuple[str, str], int],
+                  extra_kind_prefixes: Optional[dict] = None) -> dict:
     # A self-provider View widget enumerates its own subject set instead
     # of waiting for an incoming interaction. Ops requires the widget to
     # be pinned to a container resource — typically `vSphere World` for
@@ -671,6 +682,8 @@ def _view_widget(w: Widget, view: ViewDef, kind_index: dict[tuple[str, str], int
         )
         container_key = (c_adapter, c_kind)
         prefix = _ADAPTER_KIND_PREFIX.get(c_adapter)
+        if prefix is None and extra_kind_prefixes:
+            prefix = extra_kind_prefixes.get(c_adapter)
         if prefix is None:
             raise ValueError(
                 f"no known resourceKindId prefix for adapter kind "
@@ -1144,6 +1157,7 @@ def _problem_alerts_list_widget(
 def _heatmap_widget(
     w: Widget,
     kind_index: dict[tuple[str, str], int],
+    extra_kind_prefixes: Optional[dict] = None,
 ) -> dict:
     """Render a Heatmap (treemap) widget.
 
@@ -1214,6 +1228,8 @@ def _heatmap_widget(
             gb_adapter = tab.adapter_kind
             gb_kind = tab.resource_kind
         gb_prefix = _ADAPTER_KIND_PREFIX.get(gb_adapter)
+        if gb_prefix is None and extra_kind_prefixes:
+            gb_prefix = extra_kind_prefixes.get(gb_adapter)
         if gb_prefix is None:
             raise ValueError(
                 f"Heatmap groupBy: no known resourceKindId prefix for adapter kind "
@@ -1350,13 +1366,14 @@ def _build_dashboard_obj(
     kind_index: dict[tuple[str, str], int],
     resource_index: dict[tuple[str, str], int],
     owner_user_id: str,
+    extra_kind_prefixes: Optional[dict] = None,
 ) -> dict:
     widgets_json = []
     for w in dashboard.widgets:
         if w.type == "ResourceList":
             widgets_json.append(_resource_list_widget(w, kind_index))
         elif w.type == "View":
-            widgets_json.append(_view_widget(w, views_by_name[w.view_name], kind_index, resource_index))
+            widgets_json.append(_view_widget(w, views_by_name[w.view_name], kind_index, resource_index, extra_kind_prefixes))
         elif w.type == "TextDisplay":
             widgets_json.append(_text_display_widget(w))
         elif w.type == "Scoreboard":
@@ -1372,7 +1389,7 @@ def _build_dashboard_obj(
         elif w.type == "ProblemAlertsList":
             widgets_json.append(_problem_alerts_list_widget(w, resource_index))
         elif w.type == "Heatmap":
-            widgets_json.append(_heatmap_widget(w, kind_index))
+            widgets_json.append(_heatmap_widget(w, kind_index, extra_kind_prefixes))
         elif w.type == "PropertyList":
             widgets_json.append(_property_list_widget(w, kind_index))
 
@@ -1441,6 +1458,7 @@ def render_dashboards_bundle_json(
     views_by_name: dict[str, ViewDef],
     owner_user_id: str,
     owning_adapter_kind: Optional[str] = None,
+    extra_kind_prefixes: Optional[dict] = None,
 ) -> str:
     """Render all of an owner's dashboards into the single
     dashboard/dashboard.json the VCF Ops content importer expects
@@ -1458,6 +1476,11 @@ def render_dashboards_bundle_json(
             associate the dashboard with the owning adapter; without it the
             importer silently drops the dashboard.
             Spec ref: context/cleanroom-spec/spec/18-pak-content-bundle.md §A1.
+        extra_kind_prefixes: Optional mapping of adapter_kind → 6-digit prefix
+            string, consulted as a fallback when the adapter kind is absent from
+            ``_ADAPTER_KIND_PREFIX``.  Used for brand-new adapter kinds that have
+            not yet been installed on any instance and therefore lack a harvested
+            prefix entry.  Set via ``resource_kind_id_prefix`` in adapter.yaml.
     """
     kind_index: dict[tuple[str, str], int] = {}
     for d in dashboards:
@@ -1578,7 +1601,7 @@ def render_dashboards_bundle_json(
     _envelope_uuid = str(uuid.UUID(bytes=hashlib.sha256(_id_seed).digest()[:16], version=4))
 
     def _build_dashboard_with_adapter(d: Dashboard) -> dict:
-        obj = _build_dashboard_obj(d, views_by_name, kind_index, resource_index, owner_user_id)
+        obj = _build_dashboard_obj(d, views_by_name, kind_index, resource_index, owner_user_id, extra_kind_prefixes)
         # A1: set adapterName on each dashboard object so the importer can file it.
         if owning_adapter_kind:
             obj["adapterName"] = owning_adapter_kind

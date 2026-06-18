@@ -1,6 +1,6 @@
 {
   "adapter_kind": "VMWARE",
-  "fetched_at": "2026-05-16T03:38:01Z",
+  "fetched_at": "2026-06-18T01:23:45Z",
   "metrics": {
     "Guest OS Services|mkInComingConnectionCount": {
       "default_monitored": true,
@@ -81,42 +81,6 @@
     "OnlineCapacityAnalytics|timeRemainingWithCommit": {
       "default_monitored": true,
       "name": "Capacity Analytics Generated|Time Remaining With Commit"
-    },
-    "Super Metric|sm_0cb204a2-4c73-44e3-b398-7b63d2239abc": {
-      "default_monitored": true,
-      "name": "Super Metrics|[VCF Content Factory] VM - Target Memory GB (undersized)"
-    },
-    "Super Metric|sm_1cd5caa5-e8d8-48f8-b02b-c233fd8d235e": {
-      "default_monitored": true,
-      "name": "Super Metrics|vSphere VM Memory Zip Swap"
-    },
-    "Super Metric|sm_6dfea6a6-e633-4b32-b438-8975e3dc06fa": {
-      "default_monitored": true,
-      "name": "Super Metrics|[VCF Content Factory] VM - Target vCPUs (oversized)"
-    },
-    "Super Metric|sm_77c9b561-8a30-496c-80bc-4b049bd63b96": {
-      "default_monitored": true,
-      "name": "Super Metrics|Share per vCPU"
-    },
-    "Super Metric|sm_9ee466de-616a-41a9-b573-e8513e646ea3": {
-      "default_monitored": true,
-      "name": "Super Metrics|vSphere VM Performance"
-    },
-    "Super Metric|sm_bc4ac034-0b17-4c82-a573-bb2c1400b09f": {
-      "default_monitored": true,
-      "name": "Super Metrics|[VCF Content Factory] VM - Target Memory GB (oversized)"
-    },
-    "Super Metric|sm_c89674b9-85c6-4eb2-a69f-f003563fb541": {
-      "default_monitored": true,
-      "name": "Super Metrics|[VCF Content Factory] VM - Target vCPUs (undersized)"
-    },
-    "Super Metric|sm_f4184f6d-e711-4dc2-93ca-941754a135e7": {
-      "default_monitored": true,
-      "name": "Super Metrics|Share per GB of Memory"
-    },
-    "Super Metric|sm_fe9d28a7-e971-4ff5-aa62-a1c8e7b6c386": {
-      "default_monitored": true,
-      "name": "Super Metrics|[Custom] VM Snapshot Exceeds Allocated Space"
     },
     "System Attributes|active_alarms": {
       "default_monitored": false,
@@ -438,6 +402,10 @@
       "default_monitored": true,
       "name": "Cost|Effective MTD Cost"
     },
+    "cost|idleVMReclaimableCost": {
+      "default_monitored": true,
+      "name": "Cost|Idle VMs Cost"
+    },
     "cost|monthlyProjectedCost": {
       "default_monitored": true,
       "name": "Cost|Monthly Projected Total Cost"
@@ -446,13 +414,25 @@
       "default_monitored": true,
       "name": "Cost|MTD Total Cost"
     },
+    "cost|oversizedVMReclaimableCost": {
+      "default_monitored": true,
+      "name": "Cost|Oversized VMs Cost"
+    },
     "cost|potentialCostIncrease": {
       "default_monitored": true,
       "name": "Cost|Potential Cost Increase"
     },
+    "cost|poweroffVMReclaimableCost": {
+      "default_monitored": true,
+      "name": "Cost|Powered Off VMs Cost"
+    },
     "cost|reclaimableCost": {
       "default_monitored": true,
       "name": "Cost|Potential Savings"
+    },
+    "cost|snapshotVMReclaimableCost": {
+      "default_monitored": true,
+      "name": "Cost|VM Snapshots Cost"
     },
     "cpu-alloc|actual.capacity": {
       "default_monitored": false,
@@ -1024,7 +1004,7 @@
     },
     "cpu|usage_average": {
       "default_monitored": true,
-      "name": "CPU|Usage"
+      "name": "CPU|(DEP) Usage"
     },
     "cpu|usagemhz_average": {
       "default_monitored": true,
@@ -1080,7 +1060,7 @@
     },
     "datastore|demand": {
       "default_monitored": false,
-      "name": "Datastore|Demand"
+      "name": "Datastore|(DEP) Demand"
     },
     "datastore|demand_oio": {
       "default_monitored": true,
@@ -1739,7 +1719,7 @@
       "name": "Disk Space|Powered Off with committed projects"
     },
     "diskspace|provisioned": {
-      "default_monitored": false,
+      "default_monitored": true,
       "name": "Disk Space|Provisioned Space"
     },
     "diskspace|provisionedSpace": {
@@ -1824,7 +1804,7 @@
     },
     "disk|diskdemand": {
       "default_monitored": false,
-      "name": "Physical Disk|Demand"
+      "name": "Physical Disk|(DEP) Demand"
     },
     "disk|diskoio": {
       "default_monitored": false,
@@ -2419,7 +2399,7 @@
       "name": "Memory|Peak Contention within collection cycle"
     },
     "mem|active_average": {
-      "default_monitored": false,
+      "default_monitored": true,
       "name": "Memory|Guest Active"
     },
     "mem|activewrite_average": {
@@ -2445,6 +2425,14 @@
     "mem|balloonPct": {
       "default_monitored": true,
       "name": "Memory|Balloon"
+    },
+    "mem|bandwidth.read_latest": {
+      "default_monitored": true,
+      "name": "Memory|Bandwidth Read"
+    },
+    "mem|bandwidth.write_latest": {
+      "default_monitored": true,
+      "name": "Memory|Bandwidth Write"
     },
     "mem|capacity.contention_average": {
       "default_monitored": false,
@@ -2595,7 +2583,7 @@
       "name": "Memory|Granted"
     },
     "mem|guest_activePct": {
-      "default_monitored": false,
+      "default_monitored": true,
       "name": "Memory|Guest Active Memory"
     },
     "mem|guest_demand": {
@@ -2673,6 +2661,14 @@
     "mem|isWaste": {
       "default_monitored": false,
       "name": "Memory|Has Reclaimable Capacity"
+    },
+    "mem|latency.read_latest": {
+      "default_monitored": true,
+      "name": "Memory|Read Latency"
+    },
+    "mem|latency.write_latest": {
+      "default_monitored": true,
+      "name": "Memory|Write Latency"
     },
     "mem|latency_average": {
       "default_monitored": false,
@@ -2794,6 +2790,10 @@
       "default_monitored": false,
       "name": "Memory|Swap Target"
     },
+    "mem|tier.usage": {
+      "default_monitored": true,
+      "name": "Memory|Tier Usage"
+    },
     "mem|timeRemaining": {
       "default_monitored": false,
       "name": "Memory|Time Remaining"
@@ -2856,7 +2856,7 @@
     },
     "net|broadcastRx_summation": {
       "default_monitored": false,
-      "name": "Network|Broadcast Packets Received"
+      "name": "Network|(DEP) Broadcast Packets Received"
     },
     "net|broadcastRx_summation_sum": {
       "default_monitored": false,
@@ -2864,7 +2864,7 @@
     },
     "net|broadcastTx_summation": {
       "default_monitored": true,
-      "name": "Network|Broadcast Packets Transmitted"
+      "name": "Network|(DEP) Broadcast Packets Transmitted"
     },
     "net|broadcastTx_summation_sum": {
       "default_monitored": true,
@@ -2880,11 +2880,11 @@
     },
     "net|demand": {
       "default_monitored": false,
-      "name": "Network|Demand"
+      "name": "Network|(DEP) Demand"
     },
     "net|dropped": {
       "default_monitored": true,
-      "name": "Network|Packets Dropped"
+      "name": "Network|(DEP) Packets Dropped"
     },
     "net|droppedPct": {
       "default_monitored": true,
@@ -2892,7 +2892,7 @@
     },
     "net|droppedRx_summation": {
       "default_monitored": false,
-      "name": "Network|Received Packets Dropped"
+      "name": "Network|(DEP) Received Packets Dropped"
     },
     "net|droppedRx_summation_sum": {
       "default_monitored": false,
@@ -2904,7 +2904,7 @@
     },
     "net|droppedTx_summation": {
       "default_monitored": true,
-      "name": "Network|Transmitted Packets Dropped"
+      "name": "Network|(DEP) Transmitted Packets Dropped"
     },
     "net|droppedTx_summation_sum": {
       "default_monitored": true,
@@ -2952,7 +2952,7 @@
     },
     "net|multicastRx_summation": {
       "default_monitored": false,
-      "name": "Network|Multicast Packets Received"
+      "name": "Network|(DEP) Multicast Packets Received"
     },
     "net|multicastRx_summation_sum": {
       "default_monitored": false,
@@ -2960,7 +2960,7 @@
     },
     "net|multicastTx_summation": {
       "default_monitored": true,
-      "name": "Network|Multicast Packets Transmitted"
+      "name": "Network|(DEP) Multicast Packets Transmitted"
     },
     "net|multicastTx_summation_sum": {
       "default_monitored": true,
@@ -2976,7 +2976,7 @@
     },
     "net|packetsRx_summation": {
       "default_monitored": false,
-      "name": "Network|Packets Received"
+      "name": "Network|(DEP) Packets Received"
     },
     "net|packetsRx_summation_sum": {
       "default_monitored": true,
@@ -2988,7 +2988,7 @@
     },
     "net|packetsTx_summation": {
       "default_monitored": false,
-      "name": "Network|Packets Transmitted"
+      "name": "Network|(DEP) Packets Transmitted"
     },
     "net|packetsTx_summation_sum": {
       "default_monitored": true,
@@ -2996,7 +2996,7 @@
     },
     "net|receive_demand_average": {
       "default_monitored": false,
-      "name": "Network|Data Receive Demand Rate"
+      "name": "Network|(DEP) Data Receive Demand Rate"
     },
     "net|received_average": {
       "default_monitored": true,
@@ -3004,7 +3004,7 @@
     },
     "net|transmit_demand_average": {
       "default_monitored": false,
-      "name": "Network|Data Transmit Demand Rate"
+      "name": "Network|(DEP) Data Transmit Demand Rate"
     },
     "net|transmitted_average": {
       "default_monitored": true,
@@ -3100,7 +3100,7 @@
     },
     "power|power_average": {
       "default_monitored": false,
-      "name": "Power|Current Power Consumption Rate (Watt)"
+      "name": "Power|Current Power Consumption Rate"
     },
     "rescpu|actav15_latest": {
       "default_monitored": false,
@@ -3188,7 +3188,7 @@
     },
     "storage|demandKBps": {
       "default_monitored": false,
-      "name": "Storage|Demand"
+      "name": "Storage|(DEP) Demand"
     },
     "storage|numberReadAveraged_average": {
       "default_monitored": false,
@@ -3462,6 +3462,14 @@
       "default_monitored": true,
       "name": "Summary|Number of Snapshots"
     },
+    "summary|snapshot_non_native_count": {
+      "default_monitored": true,
+      "name": "Summary|Number of Snapshots (Non-Native)"
+    },
+    "summary|snapshot_non_native_space_used": {
+      "default_monitored": true,
+      "name": "Summary|Snapshot Space (Non-Native)"
+    },
     "summary|snapshot_space_used": {
       "default_monitored": true,
       "name": "Summary|Snapshot Space"
@@ -3527,7 +3535,7 @@
       "name": "System|Product String"
     },
     "sys|uptime_latest": {
-      "default_monitored": false,
+      "default_monitored": true,
       "name": "System|Uptime"
     },
     "sys|vmotionEnabled": {
@@ -3536,7 +3544,7 @@
     },
     "vgpu|vgpu_compute_utilization": {
       "default_monitored": true,
-      "name": "vGPU|vGPU 3D / Compute utilization"
+      "name": "vGPU|vGPU 3D / Compute Utilization"
     },
     "vgpu|vgpu_decode_utilization": {
       "default_monitored": true,
@@ -3557,6 +3565,22 @@
     "vgpu|vgpu_memory_utilization": {
       "default_monitored": true,
       "name": "vGPU|vGPU Memory Utilization"
+    },
+    "vgpu|vgpu_total_compute_utilization": {
+      "default_monitored": true,
+      "name": "vGPU|Total vGPU 3D / Compute Utilization"
+    },
+    "vgpu|vgpu_total_decode_utilization": {
+      "default_monitored": true,
+      "name": "vGPU|Total vGPU Decode Utilization"
+    },
+    "vgpu|vgpu_total_encode_utilization": {
+      "default_monitored": true,
+      "name": "vGPU|Total vGPU Encode Utilization"
+    },
+    "vgpu|vgpu_total_memory_utilization": {
+      "default_monitored": true,
+      "name": "vGPU|Total vGPU Memory Utilization"
     },
     "virtualDisk|20_sec_peak_numberReadAveraged_average": {
       "default_monitored": false,
@@ -3702,37 +3726,89 @@
       "default_monitored": true,
       "name": "Number of VM Operations|vMotion|Total Successful vMotions Events"
     },
-    "vrm|replication_server|lagTime": {
+    "vrm|vrmIncoming|replication_server|lagTime": {
       "default_monitored": true,
-      "name": "vSphere Replication Manager|Replication|Lag Time"
+      "name": "vSphere Replication Manager|Incoming replication data|Replication|Lag Time"
     },
-    "vrm|replication_server|lastSyncDuration": {
+    "vrm|vrmIncoming|replication_server|lastSyncDuration": {
       "default_monitored": true,
-      "name": "vSphere Replication Manager|Replication|Last sync duration"
+      "name": "vSphere Replication Manager|Incoming replication data|Replication|Last sync duration"
     },
-    "vrm|replication_server|lastSyncSize": {
+    "vrm|vrmIncoming|replication_server|lastSyncSize": {
       "default_monitored": true,
-      "name": "vSphere Replication Manager|Replication|Last sync size"
+      "name": "vSphere Replication Manager|Incoming replication data|Replication|Last sync size"
     },
-    "vrm|replication_server|rpo": {
+    "vrm|vrmIncoming|replication_server|rpo": {
       "default_monitored": true,
-      "name": "vSphere Replication Manager|Replication|RPO"
+      "name": "vSphere Replication Manager|Incoming replication data|Replication|RPO"
     },
-    "vrm|vm|currentRPOViolation": {
+    "vrm|vrmIncoming|vm|currentRPOViolation": {
       "default_monitored": true,
-      "name": "vSphere Replication Manager|Virtual Machine|Current RPO violation"
+      "name": "vSphere Replication Manager|Incoming replication data|Virtual Machine|Current RPO violation"
     },
-    "vrm|vm|timeSpentInRPOViolation": {
+    "vrm|vrmIncoming|vm|entropy": {
       "default_monitored": true,
-      "name": "vSphere Replication Manager|Virtual Machine|Time spent in RPO violation"
+      "name": "vSphere Replication Manager|Incoming replication data|Virtual Machine|Entropy data"
     },
-    "vrm|vm|transferredBytes": {
+    "vrm|vrmIncoming|vm|timeSpentInRPOViolation": {
       "default_monitored": true,
-      "name": "vSphere Replication Manager|Virtual Machine|Transferred bytes (compressed)"
+      "name": "vSphere Replication Manager|Incoming replication data|Virtual Machine|Time spent in RPO violation"
     },
-    "vrm|vm|transferredBytesRaw": {
+    "vrm|vrmIncoming|vm|transferredBytes": {
       "default_monitored": true,
-      "name": "vSphere Replication Manager|Virtual Machine|Transferred bytes (uncompressed)"
+      "name": "vSphere Replication Manager|Incoming replication data|Virtual Machine|Transferred bytes (compressed)"
+    },
+    "vrm|vrmIncoming|vm|transferredBytesRaw": {
+      "default_monitored": true,
+      "name": "vSphere Replication Manager|Incoming replication data|Virtual Machine|Transferred bytes (uncompressed)"
+    },
+    "vrm|vrmOutgoing|replication_server|lagTime": {
+      "default_monitored": true,
+      "name": "vSphere Replication Manager|Outgoing replication data|Replication|Lag Time"
+    },
+    "vrm|vrmOutgoing|replication_server|lastSyncDuration": {
+      "default_monitored": true,
+      "name": "vSphere Replication Manager|Outgoing replication data|Replication|Last sync duration"
+    },
+    "vrm|vrmOutgoing|replication_server|lastSyncSize": {
+      "default_monitored": true,
+      "name": "vSphere Replication Manager|Outgoing replication data|Replication|Last sync size"
+    },
+    "vrm|vrmOutgoing|replication_server|rpo": {
+      "default_monitored": true,
+      "name": "vSphere Replication Manager|Outgoing replication data|Replication|RPO"
+    },
+    "vrm|vrmOutgoing|vm|currentRPOViolation": {
+      "default_monitored": true,
+      "name": "vSphere Replication Manager|Outgoing replication data|Virtual Machine|Current RPO violation"
+    },
+    "vrm|vrmOutgoing|vm|timeSpentInRPOViolation": {
+      "default_monitored": true,
+      "name": "vSphere Replication Manager|Outgoing replication data|Virtual Machine|Time spent in RPO violation"
+    },
+    "vrm|vrmOutgoing|vm|transferredBytes": {
+      "default_monitored": true,
+      "name": "vSphere Replication Manager|Outgoing replication data|Virtual Machine|Transferred bytes (compressed)"
+    },
+    "vrm|vrmOutgoing|vm|transferredBytesRaw": {
+      "default_monitored": true,
+      "name": "vSphere Replication Manager|Outgoing replication data|Virtual Machine|Transferred bytes (uncompressed)"
+    },
+    "vsan_dp|local_protection|is_protected": {
+      "default_monitored": true,
+      "name": "vSAN Snapshots and Replication|Local protection|Is protected"
+    },
+    "vsan_dp|local_protection|number_missed_snapshots": {
+      "default_monitored": true,
+      "name": "vSAN Snapshots and Replication|Local protection|Number of missed snapshots"
+    },
+    "vsan_dp|replication|is_protected": {
+      "default_monitored": true,
+      "name": "vSAN Snapshots and Replication|Replication|Is protected"
+    },
+    "vsan_dp|replication|number_rpo_violations": {
+      "default_monitored": true,
+      "name": "vSAN Snapshots and Replication|Replication|Number of RPO violations"
     }
   },
   "properties": {
@@ -3764,10 +3840,10 @@
       "name": "Application components running on the Virtual Machine"
     },
     "SRM Info|ProtectionGroup": {
-      "name": "SRM Info|Protection Group"
+      "name": "SRM Info|(DEP) Protection Group"
     },
     "SRM Info|RecoveryPlans": {
-      "name": "SRM Info|Recovery Plans"
+      "name": "SRM Info|(DEP) Recovery Plans"
     },
     "System Properties|businessHours": {
       "name": "VCF Operations Generated Properties|Business Hours"
@@ -3790,6 +3866,9 @@
     "VAP Content|Endpoint Content Version": {
       "name": "Application Remote Collector|Agent Version"
     },
+    "VAP Content|Endpoint FIPS Enabled": {
+      "name": "Application Remote Collector|Endpoint FIPS Enabled"
+    },
     "VAP Content|Server Content Version": {
       "name": "Application Remote Collector|Version"
     },
@@ -3798,6 +3877,9 @@
     },
     "config|boot_options_efi_secure_boot_enabled": {
       "name": "Configuration|EFI Secure Boot Enabled"
+    },
+    "config|confidentialVMType": {
+      "name": "Configuration|Confidential VM Type"
     },
     "config|cpuAllocation|limit": {
       "name": "Configuration|CPU Resource Allocation|Limit"
@@ -4102,6 +4184,12 @@
     "diskspace|snapshot|numberOfDays": {
       "name": "Disk Space|Snapshot|Number of Days Old"
     },
+    "diskspace|snapshot|olderThanXDays": {
+      "name": "Disk Space|Snapshot|Older than 3 days"
+    },
+    "diskspace|snapshot|oldestSnapshotTimestamp": {
+      "name": "Disk Space|Snapshot|Oldest Snapshot Timestamp"
+    },
     "diskspace|snapshot|snapshotAge": {
       "name": "Disk Space|Snapshot|Age (Days)"
     },
@@ -4120,8 +4208,14 @@
     "mem|host_reservation": {
       "name": "Memory|VM Reservation"
     },
+    "net|connected": {
+      "name": "Network|Connected"
+    },
     "net|default_gateway": {
       "name": "Network|Default Gateway"
+    },
+    "net|external_id": {
+      "name": "Network|External ID"
     },
     "net|ip_address": {
       "name": "Network|IP Address"
@@ -4184,22 +4278,22 @@
       "name": "Runtime|Memory Capacity"
     },
     "srm|PlaceholderVMError": {
-      "name": "VMware Live Site Recovery|Placeholder VM Error"
+      "name": "Protection and Recovery|Placeholder VM Error"
     },
     "srm|PlaceholderVMNeedsRepair": {
-      "name": "VMware Live Site Recovery|Placeholder VM Needs Repair"
+      "name": "Protection and Recovery|Placeholder VM Needs Repair"
     },
     "srm|ProtectionStatus": {
-      "name": "VMware Live Site Recovery|Protection Status"
+      "name": "Protection and Recovery|Protection Status"
     },
     "srm|RecoveryStatus": {
-      "name": "VMware Live Site Recovery|Recovery Status"
+      "name": "Protection and Recovery|Recovery Status"
     },
     "srm|VMErrors": {
-      "name": "VMware Live Site Recovery|Errors"
+      "name": "Protection and Recovery|Errors"
     },
     "srm|vmType": {
-      "name": "VMware Live Site Recovery|VM Type"
+      "name": "Protection and Recovery|VM Type"
     },
     "summary|MOID": {
       "name": "Summary|MOID"
@@ -4222,8 +4316,14 @@
     "summary|config|productName": {
       "name": "Summary|Configuration|Product Name"
     },
+    "summary|config|productVendor": {
+      "name": "Summary|Configuration|Product Vendor"
+    },
     "summary|config|reserved_profile_id": {
       "name": "Summary|Configuration|Reserved Class Based"
+    },
+    "summary|config|serviceType": {
+      "name": "Summary|Configuration|Service Type"
     },
     "summary|config|type": {
       "name": "Summary|Configuration|Type"
@@ -4236,6 +4336,9 @@
     },
     "summary|datastoreClusters": {
       "name": "Summary|Datastore Cluster(s)"
+    },
+    "summary|datastoreTypes": {
+      "name": "Summary|Datastore Type(s)"
     },
     "summary|folder": {
       "name": "Summary|vSphere Folder"
@@ -4267,6 +4370,9 @@
     "summary|guest|vrealize_operations_euc_agent_id": {
       "name": "Summary|Guest Operating System|VMware Cloud Foundation Operations Euc Agent ID"
     },
+    "summary|hasNativeDatastore": {
+      "name": "Summary|Has Native Datastore(s)"
+    },
     "summary|horizon_vm_type": {
       "name": "Summary|Horizon VM Type"
     },
@@ -4292,6 +4398,9 @@
       "name": "Summary|Parent Host"
     },
     "summary|parentHostVersion": {
+      "name": "Summary|(DEP) Parent Host Version"
+    },
+    "summary|parentHostVersion4d": {
       "name": "Summary|Parent Host Version"
     },
     "summary|parentNamespace": {
@@ -4299,6 +4408,9 @@
     },
     "summary|parentVcenter": {
       "name": "Summary|Parent vCenter"
+    },
+    "summary|parent_resource_pool_type": {
+      "name": "Summary|Parent Resource Pool Type"
     },
     "summary|runtime|connectionState": {
       "name": "Summary|Runtime|Connection State"
@@ -4324,41 +4436,17 @@
     "sys|notes": {
       "name": "System|Notes"
     },
-    "vcm|compscoreupdated": {
-      "name": "VCM|Compliance score updated"
-    },
-    "vcm|template|active": {
-      "name": "VCM|Template|Active"
-    },
-    "vcm|template|checktime": {
-      "name": "VCM|Template|Checktime"
-    },
-    "vcm|template|failedchecks": {
-      "name": "VCM|Template|Failed Checks"
-    },
-    "vcm|template|lastevaluated": {
-      "name": "VCM|Template|Last data collection"
-    },
-    "vcm|template|link": {
-      "name": "VCM|Template|Link"
-    },
-    "vcm|template|mappingname": {
-      "name": "VCM|Template|Mapping name"
-    },
-    "vcm|template|score": {
-      "name": "VCM|Template|Score"
-    },
-    "vcm|template|templatename": {
-      "name": "VCM|Template|Template name"
-    },
-    "vcm|template|totalchecks": {
-      "name": "VCM|Template|Total checks"
-    },
     "vgpu|vgpu_configured": {
-      "name": "vGPU|vGPU Profile Name"
+      "name": "vGPU|vGPU Configured"
     },
     "vgpu|vgpu_profile_name": {
       "name": "vGPU|vGPU Profile Name"
+    },
+    "vgpu|vgpu_total_mem_reserved": {
+      "name": "vGPU|Total vGPU Memory Reservation"
+    },
+    "vgpu|vgpu_total_mem_used": {
+      "name": "vGPU|Total vGPU Memory Used"
     },
     "virtualDisk|compatibilityMode": {
       "name": "Virtual Disk|Compatibility Mode"
@@ -4371,6 +4459,9 @@
     },
     "virtualDisk|diskMode": {
       "name": "Virtual Disk|Disk Mode"
+    },
+    "virtualDisk|diskUUID": {
+      "name": "Virtual Disk|Disk UUID"
     },
     "virtualDisk|encryptionStatus": {
       "name": "Virtual Disk|Encryption Status"
@@ -4438,58 +4529,133 @@
     "virtualDisk|storagePolicy|subFailuresToTolerate": {
       "name": "Virtual Disk|Storage Policy|Site Disaster Tolerance"
     },
-    "vrm|direction": {
-      "name": "vSphere Replication Manager|Direction"
+    "vrm|vrmIncoming|direction": {
+      "name": "vSphere Replication Manager|Incoming replication data|Direction"
     },
-    "vrm|hbrServerName": {
-      "name": "vSphere Replication Manager|HBR Server name"
+    "vrm|vrmIncoming|hbrServerName": {
+      "name": "vSphere Replication Manager|Incoming replication data|HBR Server name"
     },
-    "vrm|replication_server|autoReplicateNewDisks": {
-      "name": "vSphere Replication Manager|Replication|Auto-replicate New Disks"
+    "vrm|vrmIncoming|replication_server|autoReplicateNewDisks": {
+      "name": "vSphere Replication Manager|Incoming replication data|Replication|Auto-replicate New Disks"
     },
-    "vrm|replication_server|dataSetsEnabled": {
-      "name": "vSphere Replication Manager|Replication|Data Sets Enabled"
+    "vrm|vrmIncoming|replication_server|dataSetsEnabled": {
+      "name": "vSphere Replication Manager|Incoming replication data|Replication|Data Sets Enabled"
     },
-    "vrm|replication_server|encryption": {
-      "name": "vSphere Replication Manager|Replication|Encryption"
+    "vrm|vrmIncoming|replication_server|encryption": {
+      "name": "vSphere Replication Manager|Incoming replication data|Replication|Encryption"
     },
-    "vrm|replication_server|managedBy": {
-      "name": "vSphere Replication Manager|Replication|Managed by"
+    "vrm|vrmIncoming|replication_server|managedBy": {
+      "name": "vSphere Replication Manager|Incoming replication data|Replication|Managed by"
     },
-    "vrm|replication_server|mpit": {
-      "name": "vSphere Replication Manager|Replication|MPIT"
+    "vrm|vrmIncoming|replication_server|mpit": {
+      "name": "vSphere Replication Manager|Incoming replication data|Replication|MPIT"
     },
-    "vrm|replication_server|networkCompression": {
-      "name": "vSphere Replication Manager|Replication|Network compression"
+    "vrm|vrmIncoming|replication_server|networkCompression": {
+      "name": "vSphere Replication Manager|Incoming replication data|Replication|Network compression"
     },
-    "vrm|replication_server|quiescing": {
-      "name": "vSphere Replication Manager|Replication|Quiescing"
+    "vrm|vrmIncoming|replication_server|quiescing": {
+      "name": "vSphere Replication Manager|Incoming replication data|Replication|Quiescing"
     },
-    "vrm|replication_server|targetSiteName": {
-      "name": "vSphere Replication Manager|Replication|Target Site name"
+    "vrm|vrmIncoming|replication_server|replicationType": {
+      "name": "vSphere Replication Manager|Incoming replication data|Replication|Replication type"
     },
-    "vrm|replication_server|targetSiteType": {
-      "name": "vSphere Replication Manager|Replication|Target Site type"
+    "vrm|vrmIncoming|replication_server|targetSiteName": {
+      "name": "vSphere Replication Manager|Incoming replication data|Replication|Target Site name"
     },
-    "vrm|replication_server|vrReplicationStatus": {
-      "name": "vSphere Replication Manager|Replication|VR Replication Status"
+    "vrm|vrmIncoming|replication_server|targetSiteType": {
+      "name": "vSphere Replication Manager|Incoming replication data|Replication|Target Site type"
     },
-    "vrm|vm|isPeerHealthy": {
-      "name": "vSphere Replication Manager|Virtual Machine|Is peer healthy"
+    "vrm|vrmIncoming|replication_server|vrReplicationStatus": {
+      "name": "vSphere Replication Manager|Incoming replication data|Replication|VR Replication Status"
     },
-    "vrm|vm|replicationType": {
-      "name": "vSphere Replication Manager|Virtual Machine|Replication type"
+    "vrm|vrmIncoming|vm|isPeerHealthy": {
+      "name": "vSphere Replication Manager|Incoming replication data|Virtual Machine|Is peer healthy"
     },
-    "vrm|vm|testRecoveryState": {
-      "name": "vSphere Replication Manager|Virtual Machine|Test Recovery State"
+    "vrm|vrmIncoming|vm|testRecoveryState": {
+      "name": "vSphere Replication Manager|Incoming replication data|Virtual Machine|Test Recovery State"
     },
-    "vrm|vm|vmStatus": {
-      "name": "vSphere Replication Manager|Virtual Machine|Status"
+    "vrm|vrmIncoming|vm|vmStatus": {
+      "name": "vSphere Replication Manager|Incoming replication data|Virtual Machine|Status"
+    },
+    "vrm|vrmOutgoing|direction": {
+      "name": "vSphere Replication Manager|Outgoing replication data|Direction"
+    },
+    "vrm|vrmOutgoing|hbrServerName": {
+      "name": "vSphere Replication Manager|Outgoing replication data|HBR Server name"
+    },
+    "vrm|vrmOutgoing|replication_server|autoReplicateNewDisks": {
+      "name": "vSphere Replication Manager|Outgoing replication data|Replication|Auto-replicate New Disks"
+    },
+    "vrm|vrmOutgoing|replication_server|dataSetsEnabled": {
+      "name": "vSphere Replication Manager|Outgoing replication data|Replication|Data Sets Enabled"
+    },
+    "vrm|vrmOutgoing|replication_server|encryption": {
+      "name": "vSphere Replication Manager|Outgoing replication data|Replication|Encryption"
+    },
+    "vrm|vrmOutgoing|replication_server|managedBy": {
+      "name": "vSphere Replication Manager|Outgoing replication data|Replication|Managed by"
+    },
+    "vrm|vrmOutgoing|replication_server|mpit": {
+      "name": "vSphere Replication Manager|Outgoing replication data|Replication|MPIT"
+    },
+    "vrm|vrmOutgoing|replication_server|networkCompression": {
+      "name": "vSphere Replication Manager|Outgoing replication data|Replication|Network compression"
+    },
+    "vrm|vrmOutgoing|replication_server|quiescing": {
+      "name": "vSphere Replication Manager|Outgoing replication data|Replication|Quiescing"
+    },
+    "vrm|vrmOutgoing|replication_server|replicationType": {
+      "name": "vSphere Replication Manager|Outgoing replication data|Replication|Replication type"
+    },
+    "vrm|vrmOutgoing|replication_server|targetSiteName": {
+      "name": "vSphere Replication Manager|Outgoing replication data|Replication|Target Site name"
+    },
+    "vrm|vrmOutgoing|replication_server|targetSiteType": {
+      "name": "vSphere Replication Manager|Outgoing replication data|Replication|Target Site type"
+    },
+    "vrm|vrmOutgoing|replication_server|vrReplicationStatus": {
+      "name": "vSphere Replication Manager|Outgoing replication data|Replication|VR Replication Status"
+    },
+    "vrm|vrmOutgoing|vm|isPeerHealthy": {
+      "name": "vSphere Replication Manager|Outgoing replication data|Virtual Machine|Is peer healthy"
+    },
+    "vrm|vrmOutgoing|vm|testRecoveryState": {
+      "name": "vSphere Replication Manager|Outgoing replication data|Virtual Machine|Test Recovery State"
+    },
+    "vrm|vrmOutgoing|vm|vmStatus": {
+      "name": "vSphere Replication Manager|Outgoing replication data|Virtual Machine|Status"
+    },
+    "vsan_dp|local_protection|status": {
+      "name": "vSAN Snapshots and Replication|Local protection|Status"
+    },
+    "vsan_dp|replication|replica_datastore|replica_datastore_ids": {
+      "name": "vSAN Snapshots and Replication|Replication|Replica datastore|Replica datastore IDs"
+    },
+    "vsan_dp|replication|replica_datastore|replica_datastores": {
+      "name": "vSAN Snapshots and Replication|Replication|Replica datastore|Replica datastores"
+    },
+    "vsan_dp|replication|replica_datastore|target_cluster": {
+      "name": "vSAN Snapshots and Replication|Replication|Replica datastore|Peer cluster"
+    },
+    "vsan_dp|replication|replica_datastore|target_cluster_uuid": {
+      "name": "vSAN Snapshots and Replication|Replication|Replica datastore|Peer cluster ID"
+    },
+    "vsan_dp|replication|replica_datastore|target_site": {
+      "name": "vSAN Snapshots and Replication|Replication|Replica datastore|Site"
+    },
+    "vsan_dp|replication|replica_datastore|target_site_vcenter_host": {
+      "name": "vSAN Snapshots and Replication|Replication|Replica datastore|Site's vCenter host"
+    },
+    "vsan_dp|replication|replica_datastore|target_site_vcid": {
+      "name": "vSAN Snapshots and Replication|Replication|Replica datastore|Site's vCenter ID"
+    },
+    "vsan_dp|replication|status": {
+      "name": "vSAN Snapshots and Replication|Replication|Status"
     },
     "vsan|policy|compliance": {
       "name": "vSAN|VM Storage Policies|Compliance"
     }
   },
   "resource_kind": "VirtualMachine",
-  "source": "https://vcf-lab-operations.int.sentania.net/suite-api/api/adapterkinds/VMWARE/resourcekinds/VirtualMachine/statkeys"
+  "source": "https://vcf9ops.lab.avilb.broadcom.net/suite-api/api/adapterkinds/VMWARE/resourcekinds/VirtualMachine/statkeys"
 }

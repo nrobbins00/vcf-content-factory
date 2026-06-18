@@ -93,22 +93,27 @@ def _build_ui_client(host: str, user: str, password: str, verify_ssl: bool):
             "Check VCFOPS_HOST and network connectivity."
         ) from e
 
-    # Step 2: authenticate with form fields (not JSON)
-    r = s.post(
-        f"https://{host}/ui/login.action",
-        data={
-            "mainAction": "login",
-            "userName": user,
-            "password": password,
-            "authSourceId": "localItem",
-            "authSourceName": "Local Account",
-            "authSourceType": "",
-            "forceLogin": "false",
-            "timezone": "0",
-            "languageCode": "us",
-        },
-    )
-    if r.text.strip() != "ok":
+    # Step 2: authenticate with form fields (two-step forceLogin protocol)
+    # Attempt 1: forceLogin=false (preserve any active admin session)
+    _login_data = {
+        "mainAction": "login",
+        "userName": user,
+        "password": password,
+        "authSourceId": "localItem",
+        "authSourceName": "Local Account",
+        "authSourceType": "",
+        "forceLogin": "false",
+        "timezone": "0",
+        "languageCode": "us",
+    }
+    r = s.post(f"https://{host}/ui/login.action", data=_login_data)
+    _body = r.text.strip()
+    if _body == "forceLogin":
+        # Server reports a conflicting session; retry displacing it
+        _login_data["forceLogin"] = "true"
+        r = s.post(f"https://{host}/ui/login.action", data=_login_data)
+        _body = r.text.strip()
+    if _body != "ok":
         raise RuntimeError(
             f"UI login failed for user '{user}': {r.text!r}. "
             "Check VCFOPS_USER and VCFOPS_PASSWORD."

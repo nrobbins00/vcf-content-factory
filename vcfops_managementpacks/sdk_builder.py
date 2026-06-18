@@ -1303,6 +1303,7 @@ def _write_outer_pak(
     views_zip_bytes: Optional[bytes] = None,
     owning_adapter_kind: Optional[str] = None,
     owning_resource_kind: Optional[str] = None,
+    extra_kind_prefixes: Optional[dict] = None,
 ) -> Path:
     """Write the outer .pak ZIP to output_dir and return the path.
 
@@ -1338,6 +1339,10 @@ def _write_outer_pak(
             ``entries.adapterKind`` and ``dashboards[].adapterName`` (spec A1).
         owning_resource_kind: Passed to the view renderer to emit the
             owning-adapter ``<SubjectType>`` on each ViewDef (spec A2).
+        extra_kind_prefixes: Optional mapping of adapter_kind → 6-digit prefix
+            string, passed through to the dashboard renderer for adapter kinds
+            absent from ``_ADAPTER_KIND_PREFIX``.  Derived from
+            ``resource_kind_id_prefix`` in adapter.yaml.
     """
     output_dir.mkdir(parents=True, exist_ok=True)
     pak_path = output_dir / project.pak_filename
@@ -1440,6 +1445,7 @@ def _write_outer_pak(
                 dashboard_json = render_dashboards_bundle_json(
                     [d], views_by_name, _OWNER_UUID,
                     owning_adapter_kind=owning_adapter_kind,
+                    extra_kind_prefixes=extra_kind_prefixes,
                 )
                 # Derive a filesystem-safe slug from the dashboard name
                 slug = d.name.replace("/", "_").replace(" ", "_").replace("[", "").replace("]", "")
@@ -2385,6 +2391,20 @@ def build_sdk_pak(project_dir: Path, output_dir: Optional[Path] = None) -> Path:
             f"  adapters.zip: {len(adapters_zip_bytes):,} bytes", file=sys.stderr
         )
 
+        # Build extra_kind_prefixes for dashboard rendering: if the adapter.yaml
+        # declares a resource_kind_id_prefix for this adapter kind (needed for
+        # brand-new adapters not yet in render.py's _ADAPTER_KIND_PREFIX table),
+        # expose it as an override dict keyed by adapter_kind.
+        _extra_kind_prefixes: Optional[dict] = None
+        if project.resource_kind_id_prefix and _owning_adapter_kind:
+            _extra_kind_prefixes = {_owning_adapter_kind: project.resource_kind_id_prefix}
+            print(
+                f"  resource_kind_id_prefix: {project.resource_kind_id_prefix!r} "
+                f"(provisional — harvest from exported dashboard after first install "
+                f"and promote to _ADAPTER_KIND_PREFIX in render.py)",
+                file=sys.stderr,
+            )
+
         # Step 10+11: generate manifest and write outer .pak
         # Pass owning binding info so content renderers emit the required
         # adapter-namespace fields (spec A1, A2, A3).
@@ -2395,6 +2415,7 @@ def build_sdk_pak(project_dir: Path, output_dir: Optional[Path] = None) -> Path:
             views_zip_bytes=_views_zip_bytes,
             owning_adapter_kind=_owning_adapter_kind,
             owning_resource_kind=_owning_resource_kind,
+            extra_kind_prefixes=_extra_kind_prefixes,
         )
 
     print(f"Built: {pak_path}", file=sys.stderr)

@@ -1,6 +1,6 @@
 {
   "adapter_kind": "VMWARE",
-  "fetched_at": "2026-05-16T03:38:00Z",
+  "fetched_at": "2026-06-18T01:23:44Z",
   "metrics": {
     "Guest OS Services|mkInComingConnectionCount": {
       "default_monitored": true,
@@ -294,9 +294,13 @@
       "default_monitored": true,
       "name": "Configuration|Memory Resource Allocation|HA Slot Size"
     },
+    "cost|additionalMTDCost": {
+      "default_monitored": true,
+      "name": "Cost|Additional MTD Cost"
+    },
     "cost|allocation|allocationBasedCpuMTDCost": {
       "default_monitored": true,
-      "name": "Cost|Allocation|MTD CPU Cost"
+      "name": "Cost|Allocation|Allocation Based CPU MTD Cost"
     },
     "cost|allocation|allocationBasedDailyCpuCost": {
       "default_monitored": false,
@@ -312,31 +316,27 @@
     },
     "cost|allocation|allocationBasedMemoryMTDCost": {
       "default_monitored": true,
-      "name": "Cost|Allocation|MTD Memory Cost"
+      "name": "Cost|Allocation|Allocation Based Memory MTD Cost"
     },
     "cost|allocation|allocationBasedStorageMTDCost": {
       "default_monitored": true,
-      "name": "Cost|Allocation|MTD Disk Space Cost"
+      "name": "Cost|Allocation|Allocation Based Storage MTD Cost"
     },
     "cost|allocation|allocationBasedTotalCost": {
-      "default_monitored": false,
+      "default_monitored": true,
       "name": "Cost|Allocation|Monthly Projected Total Cost"
     },
     "cost|allocation|allocationBasedTotalMTDCost": {
       "default_monitored": true,
       "name": "Cost|Allocation|MTD Total Cost"
     },
-    "cost|compTotalCost": {
-      "default_monitored": false,
-      "name": "Cost|MTD Compute Total Cost (DEP)"
-    },
-    "cost|cpuCost": {
-      "default_monitored": false,
-      "name": "Cost|MTD CPU Cost"
-    },
     "cost|dailyAdditionalCost": {
       "default_monitored": true,
       "name": "Cost|Daily Additional Cost"
+    },
+    "cost|demandBasedCpuMTDCost": {
+      "default_monitored": true,
+      "name": "Cost|Demand Based CPU MTD Cost"
     },
     "cost|demandBasedDailyCpuCost": {
       "default_monitored": false,
@@ -350,9 +350,21 @@
       "default_monitored": false,
       "name": "Cost|Demand Based Daily Storage Cost"
     },
-    "cost|directCost": {
+    "cost|demandBasedMemoryMTDCost": {
       "default_monitored": true,
-      "name": "Cost|Monthly Direct Cost (DEP)"
+      "name": "Cost|Demand Based Memory MTD Cost"
+    },
+    "cost|demandBasedStorageMTDCost": {
+      "default_monitored": true,
+      "name": "Cost|Demand Based Storage MTD Cost"
+    },
+    "cost|detailedAdditionalCost|cost": {
+      "default_monitored": true,
+      "name": "Cost|Daily Tags and Custom Properties Cost|Monthly Projected Total Cost"
+    },
+    "cost|effectiveCpuMTDCost": {
+      "default_monitored": true,
+      "name": "Cost|Effective CPU MTD Cost"
     },
     "cost|effectiveDailyCost": {
       "default_monitored": true,
@@ -370,17 +382,21 @@
       "default_monitored": true,
       "name": "Cost|Effective Daily Storage Cost"
     },
+    "cost|effectiveMemoryMTDCost": {
+      "default_monitored": true,
+      "name": "Cost|Effective Memory MTD Cost"
+    },
     "cost|effectiveProjectedTotalCost": {
       "default_monitored": true,
       "name": "Cost|Monthly Effective Projected Total Cost"
     },
+    "cost|effectiveStorageMTDCost": {
+      "default_monitored": true,
+      "name": "Cost|Effective Storage MTD Cost"
+    },
     "cost|effectiveTotalCost": {
       "default_monitored": true,
       "name": "Cost|Effective MTD Cost"
-    },
-    "cost|memoryCost": {
-      "default_monitored": false,
-      "name": "Cost|MTD Memory Cost"
     },
     "cost|monthlyProjectedCost": {
       "default_monitored": true,
@@ -390,10 +406,6 @@
       "default_monitored": true,
       "name": "Cost|MTD Total Cost"
     },
-    "cost|osLaborTotalCost": {
-      "default_monitored": false,
-      "name": "Cost|Monthly OS Labor Cost (DEP)"
-    },
     "cost|potentialCostIncrease": {
       "default_monitored": true,
       "name": "Cost|Potential Cost Increase"
@@ -401,14 +413,6 @@
     "cost|reclaimableCost": {
       "default_monitored": true,
       "name": "Cost|Potential Savings"
-    },
-    "cost|storageCost": {
-      "default_monitored": false,
-      "name": "Cost|MTD Disk Space Cost"
-    },
-    "cost|viLaborTotalCost": {
-      "default_monitored": false,
-      "name": "Cost|Monthly VI Labor Cost (DEP)"
     },
     "cpu|20_sec_peak_costopPct": {
       "default_monitored": true,
@@ -780,7 +784,7 @@
     },
     "cpu|usage_average": {
       "default_monitored": true,
-      "name": "CPU|Usage"
+      "name": "CPU|(DEP) Usage"
     },
     "cpu|usagemhz_average": {
       "default_monitored": true,
@@ -2192,7 +2196,7 @@
     },
     "net|broadcastRx_summation": {
       "default_monitored": false,
-      "name": "Network|Broadcast Packets Received"
+      "name": "Network|(DEP) Broadcast Packets Received"
     },
     "net|broadcastRx_summation_sum": {
       "default_monitored": false,
@@ -2200,7 +2204,7 @@
     },
     "net|broadcastTx_summation": {
       "default_monitored": true,
-      "name": "Network|Broadcast Packets Transmitted"
+      "name": "Network|(DEP) Broadcast Packets Transmitted"
     },
     "net|broadcastTx_summation_sum": {
       "default_monitored": true,
@@ -2216,11 +2220,11 @@
     },
     "net|demand": {
       "default_monitored": false,
-      "name": "Network|Demand"
+      "name": "Network|(DEP) Demand"
     },
     "net|dropped": {
       "default_monitored": true,
-      "name": "Network|Packets Dropped"
+      "name": "Network|(DEP) Packets Dropped"
     },
     "net|droppedPct": {
       "default_monitored": true,
@@ -2228,7 +2232,7 @@
     },
     "net|droppedRx_summation": {
       "default_monitored": false,
-      "name": "Network|Received Packets Dropped"
+      "name": "Network|(DEP) Received Packets Dropped"
     },
     "net|droppedRx_summation_sum": {
       "default_monitored": false,
@@ -2240,7 +2244,7 @@
     },
     "net|droppedTx_summation": {
       "default_monitored": true,
-      "name": "Network|Transmitted Packets Dropped"
+      "name": "Network|(DEP) Transmitted Packets Dropped"
     },
     "net|droppedTx_summation_sum": {
       "default_monitored": true,
@@ -2288,7 +2292,7 @@
     },
     "net|multicastRx_summation": {
       "default_monitored": false,
-      "name": "Network|Multicast Packets Received"
+      "name": "Network|(DEP) Multicast Packets Received"
     },
     "net|multicastRx_summation_sum": {
       "default_monitored": false,
@@ -2296,7 +2300,7 @@
     },
     "net|multicastTx_summation": {
       "default_monitored": true,
-      "name": "Network|Multicast Packets Transmitted"
+      "name": "Network|(DEP) Multicast Packets Transmitted"
     },
     "net|multicastTx_summation_sum": {
       "default_monitored": true,
@@ -2312,7 +2316,7 @@
     },
     "net|packetsRx_summation": {
       "default_monitored": false,
-      "name": "Network|Packets Received"
+      "name": "Network|(DEP) Packets Received"
     },
     "net|packetsRx_summation_sum": {
       "default_monitored": false,
@@ -2324,7 +2328,7 @@
     },
     "net|packetsTx_summation": {
       "default_monitored": false,
-      "name": "Network|Packets Transmitted"
+      "name": "Network|(DEP) Packets Transmitted"
     },
     "net|packetsTx_summation_sum": {
       "default_monitored": false,
@@ -2332,7 +2336,7 @@
     },
     "net|receive_demand_average": {
       "default_monitored": false,
-      "name": "Network|Data Receive Demand Rate"
+      "name": "Network|(DEP) Data Receive Demand Rate"
     },
     "net|received_average": {
       "default_monitored": true,
@@ -2340,7 +2344,7 @@
     },
     "net|transmit_demand_average": {
       "default_monitored": false,
-      "name": "Network|Data Transmit Demand Rate"
+      "name": "Network|(DEP) Data Transmit Demand Rate"
     },
     "net|transmitted_average": {
       "default_monitored": true,
@@ -2412,7 +2416,7 @@
     },
     "power|power_average": {
       "default_monitored": false,
-      "name": "Power|Current Power Consumption Rate (Watt)"
+      "name": "Power|Current Power Consumption Rate"
     },
     "rescpu|actav15_latest": {
       "default_monitored": false,
@@ -2942,10 +2946,10 @@
       "name": "Application components running on the Virtual Machine"
     },
     "SRM Info|ProtectionGroup": {
-      "name": "SRM Info|Protection Group"
+      "name": "SRM Info|(DEP) Protection Group"
     },
     "SRM Info|RecoveryPlans": {
-      "name": "SRM Info|Recovery Plans"
+      "name": "SRM Info|(DEP) Recovery Plans"
     },
     "System Properties|businessHours": {
       "name": "VCF Operations Generated Properties|Business Hours"
@@ -2967,6 +2971,9 @@
     },
     "VAP Content|Endpoint Content Version": {
       "name": "Application Remote Collector|Agent Version"
+    },
+    "VAP Content|Endpoint FIPS Enabled": {
+      "name": "Application Remote Collector|Endpoint FIPS Enabled"
     },
     "VAP Content|Server Content Version": {
       "name": "Application Remote Collector|Version"
@@ -3415,36 +3422,6 @@
     "sys|notes": {
       "name": "System|Notes"
     },
-    "vcm|compscoreupdated": {
-      "name": "VCM|Compliance score updated"
-    },
-    "vcm|template|active": {
-      "name": "VCM|Template|Active"
-    },
-    "vcm|template|checktime": {
-      "name": "VCM|Template|Checktime"
-    },
-    "vcm|template|failedchecks": {
-      "name": "VCM|Template|Failed Checks"
-    },
-    "vcm|template|lastevaluated": {
-      "name": "VCM|Template|Last data collection"
-    },
-    "vcm|template|link": {
-      "name": "VCM|Template|Link"
-    },
-    "vcm|template|mappingname": {
-      "name": "VCM|Template|Mapping name"
-    },
-    "vcm|template|score": {
-      "name": "VCM|Template|Score"
-    },
-    "vcm|template|templatename": {
-      "name": "VCM|Template|Template name"
-    },
-    "vcm|template|totalchecks": {
-      "name": "VCM|Template|Total checks"
-    },
     "virtualDisk|configuredGB": {
       "name": "Virtual Disk|Configured Size"
     },
@@ -3486,5 +3463,5 @@
     }
   },
   "resource_kind": "Pod",
-  "source": "https://vcf-lab-operations.int.sentania.net/suite-api/api/adapterkinds/VMWARE/resourcekinds/Pod/statkeys"
+  "source": "https://vcf9ops.lab.avilb.broadcom.net/suite-api/api/adapterkinds/VMWARE/resourcekinds/Pod/statkeys"
 }

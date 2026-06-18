@@ -106,3 +106,15 @@ it is not a published pak.
 - **adapter_kind:** synology_diskstation
 - **Owner:** sentania-labs. Public repo.
 - **Notes:** Synology DiskStation.
+
+### avi-load-balancer
+
+- **Remote:** https://github.com/sentania-labs/vcf-content-factory-sdk-aviloadbalancer
+- **Target:** `content/sdk-adapters/avi-load-balancer/`
+- **adapter_kind:** avi_load_balancer
+- **Owner:** sentania-labs. Public repo.
+- **Notes:** Avi Load Balancer (VMware NSX Advanced LB). Unified replacement for
+  vcf-avi (AviAdapter) and MPforNSXAdvancedLB (NSXAdvancedLBAdapter). Collects
+  142 P0 analytics metrics across VirtualService (L4/L7/DNS), ServiceEngine,
+  Pool, ControllerCluster/Node, Cloud, Tenant, and ServiceEngineGroup. Includes
+  4 bundled dashboards: VS Health L4, VS Health L7, SE Health, Controller Health.

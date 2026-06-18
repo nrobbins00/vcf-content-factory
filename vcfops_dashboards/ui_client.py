@@ -132,22 +132,27 @@ class VCFOpsUIClient:
         # Step 1: seed JSESSIONID
         s.get(f"https://{self._host}/ui/login.action", params={"vcf": "1"})
 
-        # Step 2: login with credentials
-        resp = s.post(
-            f"https://{self._host}/ui/login.action",
-            data={
-                "mainAction": "login",
-                "userName": self._username,
-                "password": self._password,
-                "authSourceId": self._auth_source,
-                "authSourceName": "Local Account",
-                "authSourceType": "",
-                "forceLogin": "false",
-                "timezone": "0",
-                "languageCode": "us",
-            },
-        )
-        if resp.text.strip() != "ok":
+        # Step 2: login with credentials (two-step forceLogin protocol)
+        # Attempt 1: forceLogin=false (preserve any active admin session)
+        _login_data = {
+            "mainAction": "login",
+            "userName": self._username,
+            "password": self._password,
+            "authSourceId": self._auth_source,
+            "authSourceName": "Local Account",
+            "authSourceType": "",
+            "forceLogin": "false",
+            "timezone": "0",
+            "languageCode": "us",
+        }
+        resp = s.post(f"https://{self._host}/ui/login.action", data=_login_data)
+        _body = resp.text.strip()
+        if _body == "forceLogin":
+            # Server reports a conflicting session; retry displacing it
+            _login_data["forceLogin"] = "true"
+            resp = s.post(f"https://{self._host}/ui/login.action", data=_login_data)
+            _body = resp.text.strip()
+        if _body != "ok":
             raise UIClientError(f"UI login failed: {resp.text!r}")
 
         # Step 3: hit index.action WITHOUT following the 302 redirect.

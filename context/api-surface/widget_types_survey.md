@@ -839,6 +839,15 @@ different instance.
 `"<6-digit-adapter-prefix><adapter-kind><resource-kind>"` — e.g.
 `"002006VMWAREVirtualMachine"` where `002006` is the VMWARE adapter prefix.
 
+The 6-digit prefix is an Ops-internal stable identifier, the same across all instances
+for a given adapter kind. Known prefixes are hardcoded in `_ADAPTER_KIND_PREFIX` in
+`vcfops_dashboards/render.py`. For **brand-new adapter kinds** that have never been
+installed (no reference export to harvest from), set `resource_kind_id_prefix: "<6digits>"`
+in the adapter's `adapter.yaml`. The builder passes this as `extra_kind_prefixes` to the
+dashboard renderer, which consults it as a fallback. After first install, export a bundled
+dashboard, grep `resourceKindId` for the real prefix, promote it to `_ADAPTER_KIND_PREFIX`,
+and remove `resource_kind_id_prefix` from the adapter.yaml.
+
 ## What renderer v1 (this repo) currently supports
 
 From `vcfops_dashboards/loader.py` (line 87) and `render.py`:

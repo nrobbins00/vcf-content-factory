@@ -714,3 +714,18 @@ heatmaps in this dashboard. The renderer already knows how to translate
 `self_provider: true` + `pin:` → the wire block above (confirmed by
 how `fleet_summary` renders correctly in the deployed dashboard).
 
+
+## Avi LB MP Recon — 2026-06-17
+
+**Intent:** Confirm state before building unified Avi Load Balancer MP to replace both `vcf-avi` (AviAdapter) and `MPforNSXAdvancedLB` (NSXAdvancedLBAdapter).
+
+**Installed paks (confirmed via live API):**
+- `vcf-avi` (AviAdapter) v9.1.0.0.25407309 — controller-only objects, no VS/SE collection
+- `MPforNSXAdvancedLB` (NSXAdvancedLBAdapter) v9.1.0.0.25434112 — VS/SE objects but only high-level rollup metrics, not P0 analytics metrics
+- Both will be uninstalled; new adapter kind (`AviLoadBalancer`) will replace both
+
+**Existing Avi content in repo/instance:** None — full author required.
+
+**Lab environment:** 29 VSes (13 L4, 16 L7, 0 DNS), 2 SEs, 1 controller node, 4 tenants.
+
+**Verdict:** AUTHOR — no reuse possible. See `context/api-maps/avi-lb-api-map.md` for full API map.
