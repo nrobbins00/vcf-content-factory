@@ -66,6 +66,34 @@ so that `content-installer` can rehydrate credentials post-install
 without prompting. Mirror this pattern for any MP whose adapter takes
 a `<credential_kind>` block.
 
+## Additional: SDK adapter instances cannot be created via Suite API
+
+Tier 2 SDK adapter instances (`describeVersion: 1`) **cannot be created
+programmatically via `POST /suite-api/api/adapters`**. The API returns HTTP 500
+"Required identifier `<key>` value is missing" regardless of body format —
+even when the resource kind query confirms the identifier is registered.
+
+The VCF Ops UI uses a different internal path (`/vcops-web-ux` or similar) that
+handles SDK adapter instance creation. The Suite API `POST /api/adapters` endpoint
+works for Tier 1 (MPB, `describeVersion: 3+`) adapters but is broken for `describeVersion: 1`.
+
+**Confirmed broken:** Avi LB adapter `avi_load_balancer`, adapter kind registered
+(`describeVersion: 1`), resource kind identifiers visible via
+`GET /api/adapterkinds/avi_load_balancer/resourcekinds/avi_load_balancer`.
+All identifier formats tried: nested `resourceKey`, flat `resourceIdentifiers`,
+`isPartOfUniqueness: true/false` permutations. All return the same 500.
+
+**Recovery path after pak uninstall wipes the SDK adapter instance:**
+Go to VCF Ops UI → Administration → Integrations → Add Integration → select the
+adapter → fill in connection identifiers and credentials manually. There is no
+API alternative.
+
+**Prevention:** keep the upgrade path on the `content-installer` side — prefer
+**pak upgrade-in-place** (if VCF Ops supports it) over uninstall+reinstall for
+SDK adapter paks, to avoid triggering the cascade. If uninstall+reinstall is the
+only path, capture the adapter-instance names and identifier values (non-secret
+fields only) into `.env` before the uninstall step.
+
 ## Related
 
 - `lessons/pak-content-localization-bundles.md` — content side of MP

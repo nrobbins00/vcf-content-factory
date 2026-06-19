@@ -190,10 +190,9 @@ as Tier 1.
 
 ## Agent roster additions for Tier 2
 
-| Agent | Posture | Spawn when |
-|---|---|---|
-| `sdk-author` | Author (Java) | After `mp-designer` produces an approved Tier 2 design. Writes Java + describe.xml under `content/sdk-adapters/<name>/`. Validates by compiling. |
-| `sdk-builder` | Build | After `sdk-author`. Detects JDK, runs `javac`/`jar`, assembles pak, runs pak-compare. |
+See CLAUDE.md agent roster for the current Tier 2 agent split:
+`sdk-adapter-author` (write Java + build via `build-sdk` CLI + pak-compare) and
+`sdk-adapter-reviewer` (read-only correctness gate before install).
 
 `mp-designer` is updated (not duplicated) — interview now includes
 tier evaluation per `tier_decision_framework.md`.

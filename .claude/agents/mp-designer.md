@@ -31,7 +31,7 @@ Before beginning any design work:
 2. If any Tier 2 trigger fires, check `lessons/INDEX.md` for an
    existing lesson on this target or API shape. If a lesson
    says Tier 2 and describes the same structural problem, route to
-   `sdk-author` via the orchestrator. Do not proceed with MPB design.
+   `sdk-adapter-author` via the orchestrator. Do not proceed with MPB design.
 3. If no lesson exists but a trigger fires: propose Tier 2 to the
    user, citing the specific trigger(s). Document the reasoning in the
    design artifact's "Tier decision" section.
