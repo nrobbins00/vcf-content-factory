@@ -82,8 +82,22 @@ _VIEW_PIN_CONTAINER: dict[tuple[str, str], tuple[str, str, str]] = {
     ("VMWARE", "Datastore"):         ("VMWARE", "vSphere World", "vSphere World"),
     ("VMWARE", "ClusterComputeResource"): ("VMWARE", "vSphere World", "vSphere World"),
     ("VMWARE", "Datacenter"):        ("VMWARE", "vSphere World", "vSphere World"),
-    # World singletons pass through unchanged (no entry needed — the helper
-    # falls back to (adapter_kind, resource_kind, resource_kind) for unknowns)
+    # avi_load_balancer all kinds → ControllerCluster (type=1 world singleton)
+    # ControllerCluster is the world resource for the avi_load_balancer adapter;
+    # all other resource kinds are accessible via traversal from it.
+    # Display name "Avi Controller Cluster" set in AviLoadBalancerAdapter.buildClusterResource().
+    ("avi_load_balancer", "ControllerCluster"):  ("avi_load_balancer", "ControllerCluster", "Avi Controller Cluster"),
+    ("avi_load_balancer", "ControllerNode"):     ("avi_load_balancer", "ControllerCluster", "Avi Controller Cluster"),
+    ("avi_load_balancer", "Tenant"):             ("avi_load_balancer", "ControllerCluster", "Avi Controller Cluster"),
+    ("avi_load_balancer", "Cloud"):              ("avi_load_balancer", "ControllerCluster", "Avi Controller Cluster"),
+    ("avi_load_balancer", "ServiceEngineGroup"): ("avi_load_balancer", "ControllerCluster", "Avi Controller Cluster"),
+    ("avi_load_balancer", "ServiceEngine"):      ("avi_load_balancer", "ControllerCluster", "Avi Controller Cluster"),
+    ("avi_load_balancer", "Pool"):               ("avi_load_balancer", "ControllerCluster", "Avi Controller Cluster"),
+    ("avi_load_balancer", "VirtualService"):     ("avi_load_balancer", "ControllerCluster", "Avi Controller Cluster"),
+    # World singletons whose display name matches their kind string need no entry —
+    # _resolve_view_pin falls back to (adapter_kind, resource_kind, resource_kind).
+    # World singletons with a DIFFERENT display name (e.g. ControllerCluster above)
+    # MUST be listed explicitly so the correct name reaches entries.resource[].name.
 }
 
 
@@ -706,7 +720,7 @@ def _view_widget(w: Widget, view: ViewDef, kind_index: dict[tuple[str, str], int
         refresh_content = True
     else:
         resource = None
-        self_provider_flag = False
+        self_provider_flag = w.self_provider
         refresh_content = False
     return {
         "collapsed": False,

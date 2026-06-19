@@ -194,3 +194,163 @@ class TestLocalizationKeyCollision:
             f"displayName values must be distinct across transformed columns, "
             f"got duplicates in {values}"
         )
+
+
+# ---------------------------------------------------------------------------
+# Test C — View widget pin: resolves to correct container resource
+# (regression for avi-lb-view-pin-build6 / "Select the widget source" bug)
+# ---------------------------------------------------------------------------
+
+class TestViewPinContainerResolution:
+    """Pinned self-provider View widgets must resolve to a container resource.
+
+    Without a _VIEW_PIN_CONTAINER entry for an adapter kind, _resolve_view_pin
+    falls back to (adapter_kind, resource_kind, resource_kind), producing a
+    resource name like "ServiceEngine" which doesn't exist on the instance.
+    VCF Ops then shows "Select the widget source" when the dashboard is opened
+    from the list (no resource context → self-provider has no scope).
+
+    Two leaf kinds on the same dashboard must collapse to ONE entries.resource
+    entry (ControllerCluster dedup) and every widget's config.resource must
+    carry the 6-digit extra_kind_prefix in its resourceKindId.
+
+    Escape: avi-lb build 5 shipped with no _VIEW_PIN_CONTAINER entries for
+    avi_load_balancer, so config.resource was null on all four dashboards.
+    """
+
+    ADAPTER_KIND = "avi_load_balancer"
+    PREFIX = "002017"
+    VIEW_A_NAME = "Test Controller Node List"
+    VIEW_B_NAME = "Test Service Engine List"
+
+    @property
+    def _expected_resource_kind_id(self) -> str:
+        return f"{self.PREFIX}{self.ADAPTER_KIND}ControllerCluster"
+
+    def _render_bundle(self, tmp_path: Path) -> dict:
+        from vcfops_dashboards.loader import load_dashboard, load_view
+        from vcfops_dashboards.render import render_dashboards_bundle_json
+
+        view_a = load_view(
+            _write_yaml(
+                tmp_path / "views" / "view_a.yaml",
+                {
+                    "name": self.VIEW_A_NAME,
+                    "subject": {"adapter_kind": self.ADAPTER_KIND, "resource_kind": "ControllerNode"},
+                    "time_window": {"unit": "HOURS", "count": 1},
+                    "columns": [{"attribute": "Summary|Role", "display_name": "Role"}],
+                },
+            ),
+            enforce_framework_prefix=False,
+        )
+        view_b = load_view(
+            _write_yaml(
+                tmp_path / "views" / "view_b.yaml",
+                {
+                    "name": self.VIEW_B_NAME,
+                    "subject": {"adapter_kind": self.ADAPTER_KIND, "resource_kind": "ServiceEngine"},
+                    "time_window": {"unit": "HOURS", "count": 1},
+                    "columns": [{"attribute": "Summary|ManagementIP", "display_name": "Mgmt IP"}],
+                },
+            ),
+            enforce_framework_prefix=False,
+        )
+        views_by_name = {self.VIEW_A_NAME: view_a, self.VIEW_B_NAME: view_b}
+
+        dashboard = load_dashboard(
+            _write_yaml(
+                tmp_path / "dashboards" / "pinned_dash.yaml",
+                {
+                    "name": "Pin Resolution Test Dashboard",
+                    "widgets": [
+                        {
+                            "id": str(uuid.uuid4()),
+                            "type": "View",
+                            "title": "Controller List",
+                            "coords": {"x": 1, "y": 1, "w": 12, "h": 6},
+                            "self_provider": True,
+                            "pin": {
+                                "adapter_kind": self.ADAPTER_KIND,
+                                "resource_kind": "ControllerNode",
+                            },
+                            "view": self.VIEW_A_NAME,
+                        },
+                        {
+                            "id": str(uuid.uuid4()),
+                            "type": "View",
+                            "title": "SE List",
+                            "coords": {"x": 1, "y": 7, "w": 12, "h": 6},
+                            "self_provider": True,
+                            "pin": {
+                                "adapter_kind": self.ADAPTER_KIND,
+                                "resource_kind": "ServiceEngine",
+                            },
+                            "view": self.VIEW_B_NAME,
+                        },
+                    ],
+                },
+            ),
+            enforce_framework_prefix=False,
+        )
+        return json.loads(
+            render_dashboards_bundle_json(
+                [dashboard],
+                views_by_name,
+                OWNER_USER_ID,
+                owning_adapter_kind=self.ADAPTER_KIND,
+                extra_kind_prefixes={self.ADAPTER_KIND: self.PREFIX},
+            )
+        )
+
+    def test_entries_resource_deduped_to_single_controller_cluster(self, tmp_path):
+        """Two View widgets with different leaf resource_kinds must produce
+        exactly ONE entries.resource entry — both resolve to ControllerCluster.
+        Duplication would corrupt the resource:id index used by widget config."""
+        bundle = self._render_bundle(tmp_path)
+        resources = bundle.get("entries", {}).get("resource", [])
+        assert len(resources) == 1, (
+            f"Expected 1 entries.resource entry (ControllerCluster dedup), "
+            f"got {len(resources)}: {resources}"
+        )
+        r = resources[0]
+        assert r["adapterKindKey"] == self.ADAPTER_KIND, (
+            f"adapterKindKey mismatch: {r}"
+        )
+        assert r["resourceKindKey"] == "ControllerCluster", (
+            f"resourceKindKey must be ControllerCluster (world singleton): {r}"
+        )
+        assert r["name"] == "Avi Controller Cluster", (
+            f"resource name must match the live resource display name: {r}"
+        )
+        assert r["internalId"] == "resource:id:0_::_", (
+            f"internalId must be resource:id:0_::_ (first container, index 0): {r}"
+        )
+
+    def test_pinned_view_widget_resource_kind_id_uses_extra_prefix(self, tmp_path):
+        """Each pinned View widget's config.resource.resourceKindId must carry
+        the 6-digit adapter prefix from extra_kind_prefixes.  A missing or wrong
+        prefix (e.g. '000000') installs silently but the widget never renders."""
+        bundle = self._render_bundle(tmp_path)
+        view_widgets = [
+            w for w in bundle["dashboards"][0]["widgets"]
+            if w.get("type") == "View"
+        ]
+        assert len(view_widgets) == 2, (
+            f"Expected 2 View widgets in rendered dashboard, got {len(view_widgets)}"
+        )
+        for w in view_widgets:
+            resource = w["config"]["resource"]
+            assert resource is not None, (
+                f"Widget {w['title']!r}: config.resource is null — "
+                f"pin: block not resolving to container (pre-fix symptom)"
+            )
+            rk_id = resource["resourceKindId"]
+            assert rk_id == self._expected_resource_kind_id, (
+                f"Widget {w['title']!r}: resourceKindId {rk_id!r} != "
+                f"{self._expected_resource_kind_id!r} — "
+                f"wrong prefix or container kind in _VIEW_PIN_CONTAINER"
+            )
+            sp = w["config"]["selfProvider"]["selfProvider"]
+            assert sp is True, (
+                f"Widget {w['title']!r}: selfProvider must be True when pin: is set"
+            )
